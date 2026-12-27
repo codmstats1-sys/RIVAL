@@ -78,6 +78,15 @@ void main() {
       expect(en.results, ['W', 'L', '—', '—', '—']);
       expect(es.title, 'ÚLTIMOS 5 PARTIDOS');
       expect(es.results, ['V', 'D', '—', '—', '—']);
+
+      final pt = RivalHomeWidgetService.buildSnapshot(
+        records: [
+          widgetMatch(id: 'pt-win', day: 3, kills: 10, deaths: 5, assists: 2, outcome: 'VITÓRIA'),
+          widgetMatch(id: 'pt-loss', day: 4, kills: 8, deaths: 6, assists: 1, outcome: 'DERROTA'),
+        ],
+        language: 'pt',
+      );
+      expect(pt.results, ['V', 'D', '—', '—', '—']);
     });
 
     test('includes saved matches outside the current map score catalog', () {
