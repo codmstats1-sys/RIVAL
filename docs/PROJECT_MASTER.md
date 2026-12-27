@@ -865,3 +865,11 @@ A nomenclatura técnica ativa do aplicativo foi padronizada para RIVAL: pacote F
 - Arquivos: `lib/services/rival_home_widget_service.dart` e `test/rival_home_widget_service_test.dart`.
 - Commits: serviço `68c5503b4f097033916526c9df1bc3ef487e4896`; teste `92b18e5e5c36a4e4dee78fa62e4ac3d58e44e0a2`.
 - Pendente: CI completa e validação no RedMagic 7. Se os registros reais tiverem campos pendentes ou resultado fora dos valores reconhecidos, a elegibilidade ainda deve ser verificada com amostra anonimizada do histórico. Não afirmar correção no aparelho até novo teste.
+
+
+## GO — alinhar a ordem das cinco partidas do widget com Perfil (26/12/2026)
+- Comparação visual feita com captura do Perfil enviada pelo usuário: Perfil exibe Summit, Meltdown, Standoff, Takeoff e Tunisia da esquerda para a direita; widget exibia a mesma sequência temporal em ordem inversa.
+- Ajuste restrito ao array visual de resultados do widget: preservar seleção dos cinco registros mais recentes, mas apresentá-los da esquerda para a direita em ordem cronológica, igual ao card LAST 5 MATCHES do Perfil. KD, delta, filtro de partidas, armazenamento e dados de histórico não são alterados.
+- Testes de localização/ordem atualizados em `test/rival_home_widget_service_test.dart`.
+- Commits: serviço `f96887d4cd49f61c5a6206a9aed5ba62c212ec71`; testes `3a26b72ca8c2e259e9c59f1224163d8d32adc1c8`.
+- Pendente: CI e confirmação no RedMagic 7. Resultado visual esperado para a captura atual: D · V · D · D · D.
