@@ -680,7 +680,7 @@ class _RivalHomePageState extends State<RivalHomePage>
     // A tela principal usa FadeTransition; iniciar o controller é obrigatório
     // para que PARTIDAS apareça já na primeira abertura do aplicativo.
     _tabTransition.forward();
-    unawaited(RivalHomeWidgetService.sync(records: _records, language: RivalHomeWidgetService.deviceLanguage));
+    unawaited(RivalHomeWidgetService.sync(records: _records, language: _language));
   }
 
   AppStrings get s => AppStrings(_language);
@@ -694,7 +694,7 @@ class _RivalHomePageState extends State<RivalHomePage>
   Future<void> _refresh() async {
     final records = widget.repository.getAll();
     setState(() => _records = records);
-    await RivalHomeWidgetService.sync(records: records, language: RivalHomeWidgetService.deviceLanguage);
+    await RivalHomeWidgetService.sync(records: records, language: _language);
   }
 
   Future<void> _saveMatch(MatchRecord record) async {
@@ -767,14 +767,14 @@ class _RivalHomePageState extends State<RivalHomePage>
       _language = widget.repository.language;
       if (!AppStrings.supported.contains(_language)) _language = 'pt';
     });
-    await RivalHomeWidgetService.sync(records: _records, language: RivalHomeWidgetService.deviceLanguage);
+    await RivalHomeWidgetService.sync(records: _records, language: _language);
   }
 
   Future<void> _setLanguage(String value) async {
     await widget.repository.saveLanguage(value);
     if (mounted) {
       setState(() => _language = value);
-      await RivalHomeWidgetService.sync(records: _records, language: RivalHomeWidgetService.deviceLanguage);
+      await RivalHomeWidgetService.sync(records: _records, language: _language);
     }
   }
 
