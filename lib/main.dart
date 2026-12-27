@@ -5728,7 +5728,7 @@ class _AboutScreenState extends State<AboutScreen> {
       final version = snapshot.data?.version;
       final versionText = version == null
           ? strings('appVersionInfo').replaceAll(RegExp(r'<b>.*?</b>'), '<b>—</b>')
-          : strings('appVersionInfo').replaceAll('1.0.0', version);
+          : strings('appVersionInfo').replaceAll('{version}', version);
       return ListView(
         padding: const EdgeInsets.all(14),
         children: [
