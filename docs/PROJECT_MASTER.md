@@ -892,3 +892,10 @@ A nomenclatura técnica ativa do aplicativo foi padronizada para RIVAL: pacote F
 - Testes explícitos para PT/EN/ES adicionados em `test/rival_home_widget_service_test.dart`.
 - Commits: serviço `b55f61c5b1ad56d867764228fa7aa0a66c5d58e4`; testes `48fd8002072b27c063528cfe141917b120caba2d`.
 - Pendente: validação no CI conjunto de localização + arte oficial do ícone + layout compacto.
+
+
+## Correção CI — diretórios de recursos localizados do widget (27/12/2026)
+- As execuções #1552 e #1553 falharam no passo Install native RIVAL Home Screen Widget porque o script copiava os arquivos para `values-en` e `values-es` sem criar esses diretórios no Android gerado.
+- Pipeline corrigido para criar `layout`, `values`, `values-en`, `values-es`, `drawable` e `xml` antes da cópia dos recursos.
+- Commit: `6bd37cbae3f7092da0ee2ce56b0d2cafb5287ebb`.
+- Nenhuma mudança nos dados ou visuais do app além da correção de empacotamento dos recursos de idioma. Aguardar CI completa.
