@@ -154,9 +154,9 @@ jobs:
           ]:
               shutil.copy2(root / "platform/android/app/src/main" / relative, app / relative)
 
-          brand = root / "assets/RIVAL_header_banner_final.webp"
+          brand = root / "assets/rival_app_icon.webp"
           if not brand.exists():
-              raise SystemExit("Approved RIVAL header asset not found")
+              raise SystemExit("Approved RIVAL app icon asset not found")
           drawable_nodpi = app / "res/drawable-nodpi"
           drawable_nodpi.mkdir(parents=True, exist_ok=True)
           shutil.copy2(brand, drawable_nodpi / "rival_widget_brand.webp")
