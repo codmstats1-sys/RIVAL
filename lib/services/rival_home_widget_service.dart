@@ -60,11 +60,13 @@ class RivalHomeWidgetService {
       delta: delta == null
           ? '—'
           : '${delta > 0 ? '+' : ''}${delta.toStringAsFixed(2)}',
+      // Match the Profile tab's left-to-right presentation: oldest of the
+      // latest five on the left, newest on the right.
       results: List<String>.generate(
         5,
         (index) => index >= recent.length
             ? '—'
-            : _resultLetter(recent[index].outcome, language),
+            : _resultLetter(recent.reversed.toList(growable: false)[index].outcome, language),
         growable: false,
       ),
     );
