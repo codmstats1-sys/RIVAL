@@ -873,3 +873,13 @@ A nomenclatura técnica ativa do aplicativo foi padronizada para RIVAL: pacote F
 - Testes de localização/ordem atualizados em `test/rival_home_widget_service_test.dart`.
 - Commits: serviço `f96887d4cd49f61c5a6206a9aed5ba62c212ec71`; testes `3a26b72ca8c2e259e9c59f1224163d8d32adc1c8`.
 - Pendente: CI e confirmação no RedMagic 7. Resultado visual esperado para a captura atual: D · V · D · D · D.
+
+
+## GO — tradução e arte oficial do widget (26/12/2026)
+- Feedback após #1543: widget ainda não respeitava o idioma selecionado no app e a imagem exibida era o banner horizontal, não a marca correta.
+- Sincronização do widget agora recebe `_language` (idioma selecionado no RIVAL) em startup, refresh, restauração de backup e troca de idioma; o título Últimas 5 Partidas/Last 5 Matches/Últimas 5 Partidos acompanha PT/EN/ES.
+- Recursos de descrição Android localizados em `values`, `values-en` e `values-es`; pipeline copia os três diretórios de recursos para o projeto Android gerado.
+- Substituída a fonte da arte do widget: não usar `RIVAL_header_banner_final.webp`; usar `assets/rival_app_icon.webp`, a arte oficial do ícone, com apresentação quadrada 44×44dp em vez de banner comprimido. Arte oficial do ícone não é redesenhada.
+- Arquivos alterados: `lib/main.dart`, `.github/workflows/android-ci.yml`, `platform/android/app/src/main/res/layout/rival_home_widget.xml`, `platform/android/app/src/main/res/values-en/rival_widget_strings.xml`, `platform/android/app/src/main/res/values-es/rival_widget_strings.xml`.
+- Commits principais: `42782d5e9fb01af888198003eff2f1333f2c5c20`, `e86f854d063163e9ef72e1c509ea7a04437627a8`, `fc6367ba23dfbc3fde3cb6560e586281d6c310b8`, `83e131eb3a2d54f23f3f070b077fa4ed7683fc6a`, `8f63e86416b8dce2ffad6adb9fa99b1eb69f4377`, `0dee0b848ae93ae9c661f4c82e4fd176977ca15b`.
+- Pendente: Analyze/testes/build APK e validação no RedMagic 7. Não declarar versão concluída até CI aprovada.
