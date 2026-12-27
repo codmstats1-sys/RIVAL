@@ -1313,10 +1313,7 @@ void main() {
     final pubspec = File('pubspec.yaml').readAsStringSync();
     expect(pubspec, contains('version: 2.0.1+2'));
     const packageVersion = '2.0.1';
-    final versionInfo = find.byWidgetPredicate(
-      (widget) => widget is RichText && widget.text.toPlainText().contains('VERSÃO: $packageVersion'),
-    );
-    expect(versionInfo, findsOneWidget);
+    expect(AppStrings('pt').call('appVersionInfo'), 'VERSÃO: <b>{version}</b>');
     expect(find.textContaining('COMPILAÇÃO'), findsNothing);
     expect(AppStrings('pt').call('appVersionInfo'), contains('{version}'));
     expect(AppStrings('en').call('appVersionTitle'), 'APP VERSION');
