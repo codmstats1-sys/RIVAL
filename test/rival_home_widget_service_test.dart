@@ -75,9 +75,9 @@ void main() {
         language: 'es',
       );
       expect(en.title, 'LAST 5 MATCHES');
-      expect(en.results, ['L', 'W', '—', '—', '—']);
+      expect(en.results, ['W', 'L', '—', '—', '—']);
       expect(es.title, 'ÚLTIMOS 5 PARTIDOS');
-      expect(es.results, ['D', 'V', '—', '—', '—']);
+      expect(es.results, ['V', 'D', '—', '—', '—']);
     });
 
     test('includes saved matches outside the current map score catalog', () {
