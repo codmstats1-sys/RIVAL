@@ -33,8 +33,8 @@ class RivalHomeWidgetProvider : AppWidgetProvider() {
                 val result = data.getString("rival_widget_result_$index", "—") ?: "—"
                 val state = data.getString("rival_widget_result_state_$index", "empty")
                 val color = when (state) {
-                    "win" -> Color.rgb(0, 230, 118)
-                    "loss" -> Color.rgb(255, 64, 64)
+                    "win" -> Color.rgb(0, 255, 0)
+                    "loss" -> Color.rgb(255, 0, 0)
                     else -> Color.rgb(155, 184, 200)
                 }
                 views.setTextViewText(resultIds[index], result)
