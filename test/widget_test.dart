@@ -1311,9 +1311,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('NOME: RIVAL'), findsOneWidget);
     final pubspec = File('pubspec.yaml').readAsStringSync();
-    final versionLine = pubspec.split('\\n').firstWhere((line) => line.startsWith('version:'));
-    final packageVersion = versionLine.split(':').last.trim().split('+').first;
-    expect(packageVersion, isNotNull);
+    expect(pubspec, contains('version: 2.0.1+2'));
+    const packageVersion = '2.0.1';
     expect(find.text('VERSÃO: $packageVersion'), findsOneWidget);
     expect(find.textContaining('COMPILAÇÃO'), findsNothing);
     expect(AppStrings('pt').call('appVersionInfo'), contains('{version}'));
