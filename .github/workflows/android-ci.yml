@@ -52,7 +52,7 @@ jobs:
           import hashlib
           p = Path('assets/rival_loading_reference.webp')
           data = p.read_bytes()
-          expected = 'd88f35d7a6f67443d9beb300bff2855ef402812f3e4f538508007fc9da7a7f54'
+          expected = '5c7c0968aa211230508b28acaaa908d8c6f793e718b9a490deea525d0d14f1ed'
           actual = hashlib.sha256(data).hexdigest()
           if actual != expected:
               raise SystemExit(f'RIVAL loading artwork hash mismatch: {actual}')
