@@ -899,3 +899,13 @@ A nomenclatura técnica ativa do aplicativo foi padronizada para RIVAL: pacote F
 - Pipeline corrigido para criar `layout`, `values`, `values-en`, `values-es`, `drawable` e `xml` antes da cópia dos recursos.
 - Commit: `6bd37cbae3f7092da0ee2ce56b0d2cafb5287ebb`.
 - Nenhuma mudança nos dados ou visuais do app além da correção de empacotamento dos recursos de idioma. Aguardar CI completa.
+
+
+## Regra permanente — sincronização da versão do aplicativo (27/12/2026)
+- Toda alteração da versão em `pubspec.yaml` deve refletir automaticamente o mesmo número em todos os locais visíveis ao usuário.
+- Fonte única de verdade: metadados do pacote Android/Flutter via `PackageInfo.fromPlatform()`; não inserir versões fixas no layout, textos localizados ou arte.
+- Tela de carregamento: o número dentro do hexágono é sobreposição dinâmica `v<version>`, obtida dos metadados do pacote.
+- Aba Sobre: a linha de versão também lê `PackageInfo.version`; textos PT/EN/ES usam o placeholder `{version}`.
+- Em toda atualização de versão, verificar obrigatoriamente a tela de carregamento e a aba Sobre, além do build number interno. Não deixar fallback antigo visível durante a inicialização.
+- Para a versão atual: `2.0.1+2`.
+- Implementação atualizada em `lib/main.dart` e `lib/i18n/app_strings.dart`. Validar Analyze, testes, APK Release e os dois locais visuais no dispositivo antes de declarar concluído.
