@@ -148,6 +148,8 @@ jobs:
               "res/layout/rival_home_widget.xml",
               "res/values/rival_widget_styles.xml",
               "res/values/rival_widget_strings.xml",
+              "res/values-en/rival_widget_strings.xml",
+              "res/values-es/rival_widget_strings.xml",
               "res/drawable/rival_widget_background.xml",
               "res/drawable/rival_widget_result_background.xml",
               "res/xml/rival_home_widget_info.xml",
