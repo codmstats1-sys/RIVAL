@@ -86,12 +86,12 @@ class RivalHomeWidgetService {
   static String _resultLetter(String outcome, String language) {
     final value = outcome.trim().toUpperCase();
     final isWin = RegExp(
-      r'VIT[ÓO]RIA|VICTORIA|VICTORY|\\bWIN\\b',
+      r'VIT[ÓO]RIA|VICTORIA|VICTORY|\bWIN\b',
       caseSensitive: false,
     ).hasMatch(value);
     if (isWin) return language == 'en' ? 'W' : 'V';
     final isLoss = RegExp(
-      r'DERROTA|DEFEAT|\\bLOSS\\b',
+      r'DERROTA|DEFEAT|\bLOSS\b',
       caseSensitive: false,
     ).hasMatch(value);
     if (isLoss) return language == 'en' ? 'L' : 'D';
