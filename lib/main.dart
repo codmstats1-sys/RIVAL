@@ -57,7 +57,7 @@ class _RivalStartupGateState extends State<RivalStartupGate>
   bool _checkingConnection = false;
   bool _startupStarted = false;
   Timer? _connectionMonitor;
-  String _appVersion = '1.0.0';
+  String _appVersion = '';
   String _offlineLanguage = 'pt';
   String _startupLanguage = 'pt';
 
@@ -5646,11 +5646,21 @@ class _BackupScreenState extends State<BackupScreen> {
   );
 }
 
-class AboutScreen extends StatelessWidget {
+class AboutScreen extends StatefulWidget {
   const AboutScreen({super.key, required this.strings});
   final AppStrings strings;
 
-  Widget _notice(BuildContext context, String titleKey, List<String> paragraphKeys) {
+  @override
+  State<AboutScreen> createState() => _AboutScreenState();
+}
+
+class _AboutScreenState extends State<AboutScreen> {
+  late final Future<PackageInfo> _packageInfo = PackageInfo.fromPlatform();
+
+  AppStrings get strings => widget.strings;
+
+  Widget _notice(BuildContext context, String titleKey, List<String> paragraphKeys,
+      {Map<String, String> overrides = const {}}) {
     final maxHeight = MediaQuery.sizeOf(context).height * .28;
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
@@ -5682,7 +5692,7 @@ class AboutScreen extends StatelessWidget {
                     padding: const EdgeInsets.only(right: 8),
                     children: paragraphKeys.map((key) => Padding(
                       padding: const EdgeInsets.only(bottom: 10),
-                      child: _aboutRichText(strings(key)),
+                      child: _aboutRichText(overrides[key] ?? strings(key)),
                     )).toList(),
                   ),
                 );
@@ -5712,16 +5722,26 @@ class AboutScreen extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(14),
-    children: [
-      _SectionTitle(strings('about'), sectionKey: 'about'),
-      const SizedBox(height: 12),
-      _notice(context, 'legalTitle', ['legalP1', 'legalP2', 'legalP3', 'legalP4']),
-      _notice(context, 'privacyTitle', ['privacyP1', 'privacyP2']),
-      _notice(context, 'connectionTitle', ['connectionP1', 'connectionP2']),
-      _notice(context, 'appVersionTitle', ['appNameInfo', 'appVersionInfo']),
-    ],
+  Widget build(BuildContext context) => FutureBuilder<PackageInfo>(
+    future: _packageInfo,
+    builder: (context, snapshot) {
+      final version = snapshot.data?.version;
+      final versionText = version == null
+          ? strings('appVersionInfo').replaceAll(RegExp(r'<b>.*?</b>'), '<b>—</b>')
+          : strings('appVersionInfo').replaceAll('1.0.0', version);
+      return ListView(
+        padding: const EdgeInsets.all(14),
+        children: [
+          _SectionTitle(strings('about'), sectionKey: 'about'),
+          const SizedBox(height: 12),
+          _notice(context, 'legalTitle', ['legalP1', 'legalP2', 'legalP3', 'legalP4']),
+          _notice(context, 'privacyTitle', ['privacyP1', 'privacyP2']),
+          _notice(context, 'connectionTitle', ['connectionP1', 'connectionP2']),
+          _notice(context, 'appVersionTitle', ['appNameInfo', 'appVersionInfo'],
+              overrides: {'appVersionInfo': versionText}),
+        ],
+      );
+    },
   );
 }
 
