@@ -40,12 +40,12 @@ jobs:
           PY
           echo "The exact approved RIVAL app icon is verified and installed for this build."
 
-      - name: Install the exact user-approved RIVAL loading screen
+      - name: Verify the exact user-approved RIVAL loading screen
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p assets
-          curl -fsSL "$(printf '%s' 'aHR0cHM6Ly9kMmpxcm02b3phOG5iNi5jbG91ZGZyb250Lm5ldC9kYXRhc2V0cy8zOGI5YzY5Yy04NTZjLTQzMzMtYTQ4Yi1lNDMzZDI0MTczYzUud2VicD9fand0PWV5SmhiR2NpT2lKSVV6STFOaUlzSW5SNWNDSTZJa3BYVkNKOS5leUpyWlhsSVlYTm9Jam9pTWpZd1pXRTRNVGhpT0RCbE5qTmpZaUlzSW1KMVkydGxkQ0k2SW5KMWJuZGhlUzFrWVhSaGMyVjBjeUlzSW5OMFlXZGxJam9pY0hKdlpDSXNJbVY0Y0NJNk1UYzVPRFF4TkRjME5IMC5TZWtLS0NyQWRQZTgwR3UtTk1hTlh1ZkhzaXpUZFR0ZnhOSC1ZY1k4Ykcw' | base64 --decode)" -o assets/rival_loading_reference.webp
+          test -s assets/rival_loading_reference.webp
+          python3 -m pip install --quiet Pillow
           python3 - <<'PY'
           from pathlib import Path
           from PIL import Image
@@ -61,7 +61,7 @@ jobs:
               raise SystemExit(f'Unexpected loading artwork properties: {image.format} {image.size}')
           print(f'Exact approved RIVAL loading artwork verified: {image.size}, SHA-256 {actual}')
           PY
-          echo "The exact approved RIVAL loading screen is verified and installed for this build."
+          echo "The exact approved RIVAL loading screen is verified from the repository; no external download is used."
 
       - name: Restore the approved RIVAL banner image
         shell: bash
