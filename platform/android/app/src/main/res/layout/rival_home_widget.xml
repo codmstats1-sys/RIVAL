@@ -34,6 +34,7 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:fontFamily="sans"
+            android:gravity="center"
             android:singleLine="true"
             android:text="ÚLTIMAS 5 PARTIDAS"
             android:textColor="#EFFAFF"
