@@ -433,15 +433,11 @@ class RivalStartupScreen extends StatelessWidget {
       builder: (context, _) => LayoutBuilder(builder: (context, c) {
         final w = c.maxWidth;
         final h = c.maxHeight;
-        final p = progress.value.clamp(0.0, 1.0);
-        final strings = AppStrings(language);
         // The second user-approved artwork is an 841x1870 portrait composition.
         // Keep the complete image visible and scale all overlays from its pixels.
         final scale = math.min(w / 841.0, h / 1870.0).toDouble();
         final left = (w - 841.0 * scale) / 2;
         final top = (h - 1870.0 * scale) / 2;
-        final dots = (rings.value * 4).floor() % 4;
-        final labelOpacity = .78 + (rings.value * .22);
 
         return Stack(fit: StackFit.expand, children: [
           Positioned.fill(
@@ -455,160 +451,6 @@ class RivalStartupScreen extends StatelessWidget {
             ),
           ),
 
-          // Restore the three approved captions beneath their original icons.
-          for (final card in [
-            (x: 65.0, width: 225.0, label: strings('startupPerformance')),
-            (x: 310.0, width: 220.0, label: strings('startupData')),
-            (x: 562.0, width: 224.0, label: strings('startupAccuracy')),
-          ])
-            Positioned(
-              left: left + card.x * scale,
-              top: top + 915.0 * scale,
-              width: card.width * scale,
-              height: 34.0 * scale,
-              child: Center(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    card.label.toUpperCase(),
-                    maxLines: 1,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 18.0 * scale,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: .15 * scale,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-
-          // Animated, horizontally extended loading title in the upper cyan band.
-          Positioned(
-            left: left + 105.0 * scale,
-            top: top + 1100.0 * scale,
-            width: 631.0 * scale,
-            height: 62.0 * scale,
-            child: Center(
-              child: Opacity(
-                opacity: labelOpacity,
-                child: Transform.scale(
-                  scaleX: 1.12,
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      '${strings('loading').toUpperCase()}${'.' * dots}',
-                      maxLines: 1,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: const Color(0xFFE5E9ED),
-                        fontSize: 29.0 * scale,
-                        fontWeight: FontWeight.w900,
-                        fontStyle: FontStyle.italic,
-                        letterSpacing: 3.0 * scale,
-                        shadows: const [
-                          Shadow(color: Color(0xAAE5F9FC), blurRadius: 8),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-
-          // Live percentage, centered immediately above the empty progress bar.
-          Positioned(
-            left: left + 275.0 * scale,
-            top: top + 1205.0 * scale,
-            width: 291.0 * scale,
-            height: 43.0 * scale,
-            child: Center(
-              child: Text(
-                '${(p * 100).round()}%',
-                maxLines: 1,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 31.0 * scale,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 1.0 * scale,
-                  shadows: const [
-                    Shadow(color: Color(0x99E3F8FC), blurRadius: 7),
-                  ],
-                ),
-              ),
-            ),
-          ),
-
-          // Fill only the interior of the white outline already present in the artwork.
-          Positioned(
-            left: left + 67.0 * scale,
-            top: top + 1286.0 * scale,
-            width: 707.0 * scale,
-            height: 10.0 * scale,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(18.0 * scale),
-              child: LayoutBuilder(
-                builder: (context, bar) => Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: SizedBox(
-                        width: bar.maxWidth * p,
-                        height: bar.maxHeight,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              begin: Alignment.centerLeft,
-                              end: Alignment.centerRight,
-                              colors: [
-                                Color(0xFF00AFCF),
-                                Color(0xFF00E7F5),
-                                Color(0xFFD8FCFF),
-                              ],
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: const Color(0xFF00DFFF).withValues(
-                                  alpha: .72 + rings.value * .2,
-                                ),
-                                blurRadius: 10.0 * scale,
-                                spreadRadius: 1.0 * scale,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-
-          // The version belongs inside the cyan outlined hexagon below the bar.
-          Positioned(
-            left: left + 306.0 * scale,
-            top: top + 1421.0 * scale,
-            width: 229.0 * scale,
-            height: 52.0 * scale,
-            child: Center(
-              child: Text(
-                'v$version',
-                maxLines: 1,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: const Color(0xFFF0F3F6),
-                  fontSize: 25.0 * scale,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: .3 * scale,
-                ),
-              ),
-            ),
-          ),
         ]);
       }),
     ),
@@ -5727,8 +5569,8 @@ class _AboutScreenState extends State<AboutScreen> {
     builder: (context, snapshot) {
       final version = snapshot.data?.version;
       final versionText = version == null
-          ? strings('appVersionInfo').replaceAll(RegExp(r'<b>.*?</b>'), '<b>—</b>')
-          : strings('appVersionInfo').replaceAll('{version}', version);
+          ? strings('appVersionInfo').replaceAll('{VERSION}', '—')
+          : strings('appVersionInfo').replaceAll('{VERSION}', version);
       return ListView(
         padding: const EdgeInsets.all(14),
         children: [
