@@ -883,3 +883,12 @@ A nomenclatura técnica ativa do aplicativo foi padronizada para RIVAL: pacote F
 - Arquivos alterados: `lib/main.dart`, `.github/workflows/android-ci.yml`, `platform/android/app/src/main/res/layout/rival_home_widget.xml`, `platform/android/app/src/main/res/values-en/rival_widget_strings.xml`, `platform/android/app/src/main/res/values-es/rival_widget_strings.xml`.
 - Commits principais: `42782d5e9fb01af888198003eff2f1333f2c5c20`, `e86f854d063163e9ef72e1c509ea7a04437627a8`, `fc6367ba23dfbc3fde3cb6560e586281d6c310b8`, `83e131eb3a2d54f23f3f070b077fa4ed7683fc6a`, `8f63e86416b8dce2ffad6adb9fa99b1eb69f4377`, `0dee0b848ae93ae9c661f4c82e4fd176977ca15b`.
 - Pendente: Analyze/testes/build APK e validação no RedMagic 7. Não declarar versão concluída até CI aprovada.
+
+
+## Complemento obrigatório — tradução das letras de resultado do widget (26/12/2026)
+- Requisito confirmado: as abreviações de vitória/derrota também devem acompanhar o idioma do app, não apenas o título.
+- Português: V = Vitória; D = Derrota. Inglês: W = Win; L = Loss. Espanhol: V = Victoria; D = Derrota.
+- Serviço mantém letras localizadas e estados de cor win/loss independentes da letra exibida. Regex de WIN/LOSS normalizada para limites de palavra corretos.
+- Testes explícitos para PT/EN/ES adicionados em `test/rival_home_widget_service_test.dart`.
+- Commits: serviço `b55f61c5b1ad56d867764228fa7aa0a66c5d58e4`; testes `48fd8002072b27c063528cfe141917b120caba2d`.
+- Pendente: validação no CI conjunto de localização + arte oficial do ícone + layout compacto.
