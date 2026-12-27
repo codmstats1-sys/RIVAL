@@ -20,7 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p assets
-          curl -fsSL 'https://d2jqrm6oza8nb6.cloudfront.net/datasets/1de55618-2aa3-4f73-a9bb-963848785bd8.webp?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiNWYxMTM0YmIyZGMzNzQwZiIsImJ1Y2tldCI6InJ1bndheS1kYXRhc2V0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5ODM0ODczMX0.4KT0OSGCgnR9ZsWcnCuLSJSSggjrn-cLDwbyHVZnoz8' -o assets/rival_app_icon.webp
+          test -s assets/rival_app_icon.webp
           python3 -m pip install --quiet Pillow
           python3 - <<'PY'
           from pathlib import Path
