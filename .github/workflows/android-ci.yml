@@ -142,7 +142,7 @@ jobs:
           )
           provider_target.write_text(provider)
 
-          for folder in ["layout", "values", "drawable", "xml"]:
+          for folder in ["layout", "values", "values-en", "values-es", "drawable", "xml"]:
               (app / "res" / folder).mkdir(parents=True, exist_ok=True)
           for relative in [
               "res/layout/rival_home_widget.xml",
