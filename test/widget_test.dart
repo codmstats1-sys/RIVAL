@@ -1313,6 +1313,9 @@ void main() {
     final pubspec = File('pubspec.yaml').readAsStringSync();
     expect(pubspec, contains('version: 2.0.1+2'));
     expect(AppStrings('pt').call('appVersionInfo'), 'VERSÃO: <B>{VERSION}</B>');
+    final appSource = File('lib/main.dart').readAsStringSync();
+    expect(appSource, contains("replaceAll('{VERSION}', version)"));
+    expect(appSource, contains("replaceAll('{VERSION}', '—')"));
     expect(find.textContaining('COMPILAÇÃO'), findsNothing);
     expect(AppStrings('pt').call('appVersionInfo'), contains('{VERSION}'));
     expect(AppStrings('en').call('appVersionTitle'), 'APP VERSION');
