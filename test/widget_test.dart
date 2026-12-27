@@ -1310,9 +1310,12 @@ void main() {
     await tester.tap(versionTitle);
     await tester.pumpAndSettle();
     expect(find.text('NOME: RIVAL'), findsOneWidget);
-    expect(find.text('VERSÃO: 1.0.0'), findsOneWidget);
+    final pubspec = File('pubspec.yaml').readAsStringSync();
+    final packageVersion = RegExp(r'(?m)^version:\s*([^+\\s]+)').firstMatch(pubspec)?.group(1);
+    expect(packageVersion, isNotNull);
+    expect(find.text('VERSÃO: $packageVersion'), findsOneWidget);
     expect(find.textContaining('COMPILAÇÃO'), findsNothing);
-    expect(AppStrings('pt').call('appVersionInfo'), contains('1.0.0'));
+    expect(AppStrings('pt').call('appVersionInfo'), contains('{version}'));
     expect(AppStrings('en').call('appVersionTitle'), 'APP VERSION');
     expect(find.text('NÚMERO DA COMPILAÇÃO: 1'), findsNothing);
     expect(AppStrings('es').call('appVersionTitle'), 'VERSIÓN DE LA APLICACIÓN');
