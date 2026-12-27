@@ -1312,9 +1312,9 @@ void main() {
     expect(find.text('NOME: RIVAL'), findsOneWidget);
     final pubspec = File('pubspec.yaml').readAsStringSync();
     expect(pubspec, contains('version: 2.0.1+2'));
-    expect(AppStrings('pt').call('appVersionInfo'), 'VERSÃO: <b>{version}</b>');
+    expect(AppStrings('pt').call('appVersionInfo'), 'VERSÃO: <B>{VERSION}</B>');
     expect(find.textContaining('COMPILAÇÃO'), findsNothing);
-    expect(AppStrings('pt').call('appVersionInfo'), contains('{version}'));
+    expect(AppStrings('pt').call('appVersionInfo'), contains('{VERSION}'));
     expect(AppStrings('en').call('appVersionTitle'), 'APP VERSION');
     expect(find.text('NÚMERO DA COMPILAÇÃO: 1'), findsNothing);
     expect(AppStrings('es').call('appVersionTitle'), 'VERSIÓN DE LA APLICACIÓN');
