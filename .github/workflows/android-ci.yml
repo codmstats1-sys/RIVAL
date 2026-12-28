@@ -379,6 +379,13 @@ jobs:
           print(Path("android/app/proguard-rules.pro").read_text())
           PY
 
+      - name: Generate iOS platform files for shared launcher icon generation
+        run: |
+          if [ ! -d ios/Runner/Assets.xcassets/AppIcon.appiconset ]; then
+            flutter create --platforms=ios --org com.rival .
+          fi
+          test -d ios/Runner/Assets.xcassets/AppIcon.appiconset
+
       - name: Generate launcher icons
         run: dart run flutter_launcher_icons
 
