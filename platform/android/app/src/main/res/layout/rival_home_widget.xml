@@ -24,11 +24,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
-            android:fontFamily="sans"
+            android:fontFamily="sans-serif-black"
             android:gravity="center"
             android:singleLine="true"
             android:text="ÚLTIMAS 5 PARTIDAS"
-            android:textColor="#EFFAFF"
+            android:textColor="#FFFFFF"
             android:textSize="9sp"
             android:textStyle="bold" />
 
@@ -65,7 +65,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="KD"
-            android:textColor="#00DFFF"
+            android:textColor="#FFFFFF"
             android:textSize="8sp"
             android:textStyle="bold" />
 
@@ -85,7 +85,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="1dp"
             android:text="—"
-            android:textColor="#EFFAFF"
+            android:textColor="#FFFFFF"
             android:textSize="9sp"
             android:textStyle="bold" />
     </LinearLayout>
