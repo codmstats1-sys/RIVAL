@@ -32,24 +32,12 @@ class RivalHomeWidgetProvider : AppWidgetProvider() {
             for (index in resultIds.indices) {
                 val result = data.getString("rival_widget_result_$index", "—") ?: "—"
                 val state = data.getString("rival_widget_result_state_$index", "empty")
-                val color = when (state) {
-                    "win" -> Color.rgb(0, 255, 0)
-                    "loss" -> Color.rgb(255, 0, 0)
-                    else -> Color.rgb(155, 184, 200)
-                }
+                val color = Color.WHITE
                 views.setTextViewText(resultIds[index], result)
                 views.setTextColor(resultIds[index], color)
             }
 
-            val delta = data.getString("rival_widget_delta", "—") ?: "—"
-            val deltaColor = when {
-                delta == "—" || delta == "0.00" || delta == "+0.00" ->
-                    Color.rgb(239, 250, 255)
-                delta.startsWith("+") -> Color.rgb(0, 151, 57)
-                delta.startsWith("-") -> Color.rgb(183, 28, 28)
-                else -> Color.rgb(239, 250, 255)
-            }
-            views.setTextColor(R.id.rival_widget_delta, deltaColor)
+            views.setTextColor(R.id.rival_widget_delta, Color.WHITE)
 
             val launchIntent = context.packageManager.getLaunchIntentForPackage(context.packageName)
             if (launchIntent != null) {
