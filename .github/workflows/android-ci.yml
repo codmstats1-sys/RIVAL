@@ -42,8 +42,16 @@ jobs:
       - name: Resolve Flutter dependencies
         run: flutter pub get
 
-      - name: Generate Android and iOS launcher icons
-        run: dart run flutter_launcher_icons
+      - name: Generate iOS launcher icon only
+        run: |
+          cat > flutter_launcher_icons_ios.yaml <<'YAML'
+          flutter_launcher_icons:
+            android: false
+            ios: true
+            image_path: assets/rival_app_icon.png
+            remove_alpha_ios: true
+          YAML
+          dart run flutter_launcher_icons -f flutter_launcher_icons_ios.yaml
 
       - name: Build iOS simulator app without signing
         run: flutter build ios --simulator --no-codesign
