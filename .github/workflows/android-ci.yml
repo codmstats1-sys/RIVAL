@@ -163,6 +163,12 @@ jobs:
           drawable_nodpi.mkdir(parents=True, exist_ok=True)
           shutil.copy2(brand, drawable_nodpi / "rival_widget_brand.webp")
 
+          # Install the exact full-composition artwork used as the widget background.
+          widget_background = root / "platform/android/app/src/main/res/drawable-nodpi/rival_widget_full_background.webp"
+          if not widget_background.is_file() or widget_background.stat().st_size == 0:
+              raise SystemExit("The approved full RIVAL widget background asset is missing")
+          shutil.copy2(widget_background, drawable_nodpi / "rival_widget_full_background.webp")
+
           manifest = app / "AndroidManifest.xml"
           text = manifest.read_text()
           receiver = f'''\n        <receiver
