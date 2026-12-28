@@ -1,2 +1,2 @@
-# RIVAL
-Statistics assistant for competitive Call of Duty mobile players
+# RIVAL COMPETITIVE PERFORMANCE 
+Statistics assistant
