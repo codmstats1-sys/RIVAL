@@ -597,15 +597,18 @@ class RivalStartupScreen extends StatelessWidget {
             width: 229.0 * scale,
             height: 52.0 * scale,
             child: Center(
-              child: Text(
-                'v$version',
-                maxLines: 1,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: const Color(0xFFF0F3F6),
-                  fontSize: 25.0 * scale,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: .3 * scale,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  'v$version',
+                  maxLines: 1,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: const Color(0xFFF0F3F6),
+                    fontSize: 25.0 * scale,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: .3 * scale,
+                  ),
                 ),
               ),
             ),

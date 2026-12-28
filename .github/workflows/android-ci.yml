@@ -40,11 +40,19 @@ jobs:
           PY
           echo "The exact approved RIVAL app icon is verified and installed for this build."
 
-      - name: Verify the exact user-approved RIVAL loading screen
+      - name: Restore the exact RIVAL loading screen from approved compilation 1579
         shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          test -s assets/rival_loading_reference.webp
+          mkdir -p /tmp/rival-1579
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/18005770055/zip" \
+            -o /tmp/rival-1579/artifact.zip
+          unzip -p /tmp/rival-1579/artifact.zip app-release.apk > /tmp/rival-1579/app-release.apk
+          unzip -p /tmp/rival-1579/app-release.apk assets/flutter_assets/assets/rival_loading_reference.webp \
+            > assets/rival_loading_reference.webp
           python3 -m pip install --quiet Pillow
           python3 - <<'PY'
           from pathlib import Path
@@ -52,16 +60,15 @@ jobs:
           import hashlib
           p = Path('assets/rival_loading_reference.webp')
           data = p.read_bytes()
-          expected = '5c7c0968aa211230508b28acaaa908d8c6f793e718b9a490deea525d0d14f1ed'
+          expected = 'd88f35d7a6f67443d9beb300bff2855ef402812f3e4f538508007fc9da7a7f54'
           actual = hashlib.sha256(data).hexdigest()
           if actual != expected:
-              raise SystemExit(f'RIVAL loading artwork hash mismatch: {actual}')
+              raise SystemExit(f'Compilation 1579 loading artwork mismatch: {actual}')
           image = Image.open(p)
           if image.format != 'WEBP' or image.size != (841, 1870):
               raise SystemExit(f'Unexpected loading artwork properties: {image.format} {image.size}')
-          print(f'Exact approved RIVAL loading artwork verified: {image.size}, SHA-256 {actual}')
+          print(f'Exact compilation 1579 loading screen restored: {image.size}, SHA-256 {actual}')
           PY
-          echo "The exact approved RIVAL loading screen is verified from the repository; no external download is used."
 
       - name: Restore the approved RIVAL banner image
         shell: bash
