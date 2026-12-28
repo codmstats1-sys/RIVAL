@@ -1,0 +1,115 @@
+name: RIVAL - iOS only
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [rival-final-1504-integrations]
+    paths:
+      - '.github/workflows/ios-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios-simulator:
+    name: Build RIVAL for iOS Simulator
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate iOS platform files
+        run: |
+          if [ ! -d ios ]; then
+            flutter create --platforms=ios --org com.rival .
+          fi
+
+      - name: Set iOS deployment target
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          podfile = Path("ios/Podfile")
+          source = podfile.read_text()
+          platform = "platform :ios, '15.5'"
+          if re.search(r"(?m)^\s*#?\s*platform\s+:ios,", source):
+              source = re.sub(r"(?m)^\s*#?\s*platform\s+:ios,.*$", platform, source, count=1)
+          else:
+              source = platform + "\n" + source
+          if "$iOSVersion = '15.5'" not in source:
+              source = source.replace("post_install do |installer|", "$iOSVersion = '15.5'\n\npost_install do |installer|", 1)
+          source = source.replace(
+              "flutter_additional_ios_build_settings(target)",
+              "flutter_additional_ios_build_settings(target)\n      target.build_configurations.each do |config|\n        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = $iOSVersion\n      end",
+          )
+          podfile.write_text(source)
+          print("Configured iOS 15.5 deployment target.")
+          PY
+
+      - name: Prepare approved RIVAL app icon
+        run: |
+          python3 -m venv .venv-ios
+          .venv-ios/bin/pip install --quiet Pillow
+          .venv-ios/bin/python - <<'PY'
+          from PIL import Image
+          source = Image.open('assets/rival_app_icon.webp').convert('RGB')
+          source.save('assets/rival_app_icon.png', format='PNG', optimize=False)
+          print(f'Prepared approved RIVAL icon: {source.size}')
+          PY
+
+      - name: Resolve Flutter dependencies
+        run: flutter pub get
+
+      - name: Patch public_file_saver Swift 6 compatibility
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          matches = list(Path.home().glob('.pub-cache/hosted/pub.dev/public_file_saver-*/ios/public_file_saver/Sources/public_file_saver/PublicFileSaverPlugin.swift'))
+          if len(matches) != 1:
+              raise SystemExit(f'Expected exactly one public_file_saver Swift source, found {len(matches)}')
+          path = matches[0]
+          source = path.read_text()
+          updated, count = re.subn(r'(?<!func )(?<!self\.)getUniqueFileURL\(', 'self.getUniqueFileURL(', source)
+          if count == 0:
+              if 'self.getUniqueFileURL(' in source:
+                  print('Swift explicit-self fix already present.')
+              else:
+                  raise SystemExit('Expected getUniqueFileURL call was not found.')
+          else:
+              path.write_text(updated)
+              print(f'Applied explicit-self fix to {path}; updated {count} call(s).')
+          PY
+
+      - name: Generate iOS launcher icon
+        run: |
+          cat > flutter_launcher_icons_ios.yaml <<'YAML'
+          flutter_launcher_icons:
+            android: false
+            ios: true
+            image_path: assets/rival_app_icon.png
+            remove_alpha_ios: true
+          YAML
+          dart run flutter_launcher_icons -f flutter_launcher_icons_ios.yaml
+
+      - name: Build iOS Simulator app without signing
+        run: flutter build ios --simulator --no-codesign
+
+      - name: Upload iOS Simulator app
+        uses: actions/upload-artifact@v4
+        with:
+          name: rival-ios-simulator
+          path: build/ios/iphonesimulator/Runner.app
+          if-no-files-found: error
+          retention-days: 14
