@@ -136,7 +136,15 @@ jobs:
           image = Image.open(p)
           if image.format != 'WEBP' or image.size != (1871, 840):
               raise SystemExit(f'Unexpected RIVAL widget background: {image.format} {image.size}')
-          print(f'Exact widget artwork verified: {image.size}')
+          print(f'Exact source artwork verified: {image.size}')
+          # Remove only the cyan frame embedded in the source artwork. The widget
+          # itself draws the single cyan outline around the outside of the card.
+          image = image.crop((90, 160, 1780, 670)).convert('RGB')
+          image.save(p, 'WEBP', quality=96, method=6)
+          check = Image.open(p)
+          if check.size != (1690, 510):
+              raise SystemExit(f'Unexpected cropped widget artwork: {check.size}')
+          print(f'Embedded frame removed; clean background ready: {check.size}')
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
