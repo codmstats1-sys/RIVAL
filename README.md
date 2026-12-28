@@ -1,5 +1,5 @@
 # RIVAL COMPETITIVE PERFORMANCE 
-Statistics assistant
+Competitive statistics assistant 
 
 
 ## Continuidade do projeto
