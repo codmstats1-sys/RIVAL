@@ -1,2 +1,2 @@
 # RIVAL COMPETITIVE PERFORMANCE 
-Statistics assistant
+Competitive statistics assistant
