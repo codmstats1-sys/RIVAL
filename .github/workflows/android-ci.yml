@@ -66,6 +66,25 @@ jobs:
       - name: Resolve Flutter dependencies
         run: flutter pub get
 
+      - name: Apply Swift 6 explicit-self compatibility fix to public_file_saver
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          matches = list(Path.home().glob('.pub-cache/hosted/pub.dev/public_file_saver-*/ios/public_file_saver/Sources/public_file_saver/PublicFileSaverPlugin.swift'))
+          if len(matches) != 1:
+              raise SystemExit(f'Expected exactly one public_file_saver Swift source, found {len(matches)}')
+          path = matches[0]
+          source = path.read_text()
+          updated, count = re.subn(r'(?<!func )(?<!self\\.)getUniqueFileURL\\(', 'self.getUniqueFileURL(', source)
+          if count == 0:
+              raise SystemExit('Expected getUniqueFileURL call was not found; refusing an unverified patch')
+          path.write_text(updated)
+          print(f'Applied explicit-self fix to {path}; updated {count} call(s).')
+          PY
+
       - name: Generate iOS launcher icon only
         run: |
           cat > flutter_launcher_icons_ios.yaml <<'YAML'
