@@ -9,6 +9,51 @@ permissions:
   contents: write
 
 jobs:
+
+  build-ios-simulator:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate iOS platform files if missing
+        run: |
+          if [ ! -d ios ]; then
+            flutter create --platforms=ios --org com.rival . 
+          fi
+
+      - name: Prepare approved RIVAL app icon for iOS
+        run: |
+          python3 -m pip install --quiet Pillow
+          python3 - <<'PY'
+          from PIL import Image
+          source = Image.open('assets/rival_app_icon.webp').convert('RGB')
+          source.save('assets/rival_app_icon.png', format='PNG', optimize=False)
+          print(f'Prepared approved RIVAL icon: {source.size}')
+          PY
+
+      - name: Resolve Flutter dependencies
+        run: flutter pub get
+
+      - name: Generate Android and iOS launcher icons
+        run: dart run flutter_launcher_icons
+
+      - name: Build iOS simulator app without signing
+        run: flutter build ios --simulator --no-codesign
+
+      - name: Upload iOS simulator build
+        uses: actions/upload-artifact@v4
+        with:
+          name: rival-ios-simulator
+          path: build/ios/iphonesimulator/Runner.app
+          if-no-files-found: error
+          retention-days: 14
   build-android:
     runs-on: ubuntu-latest
     steps:
