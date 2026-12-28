@@ -11,8 +11,8 @@ permissions:
   contents: read
 
 jobs:
-  build-ios-simulator:
-    name: Build RIVAL for iOS Simulator
+  build-ios-device:
+    name: Build RIVAL for physical iPhone (unsigned)
     runs-on: macos-latest
     timeout-minutes: 45
     steps:
@@ -103,13 +103,13 @@ jobs:
           YAML
           dart run flutter_launcher_icons -f flutter_launcher_icons_ios.yaml
 
-      - name: Build iOS Simulator app without signing
-        run: flutter build ios --simulator --no-codesign
+      - name: Build iOS device app without signing
+        run: flutter build ios --no-codesign
 
-      - name: Upload iOS Simulator app
+      - name: Upload unsigned iOS device app
         uses: actions/upload-artifact@v4
         with:
-          name: rival-ios-simulator
-          path: build/ios/iphonesimulator/Runner.app
+          name: rival-ios-device-unsigned
+          path: build/ios/iphoneos/Runner.app
           if-no-files-found: error
           retention-days: 14
